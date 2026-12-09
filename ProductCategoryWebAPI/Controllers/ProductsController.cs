@@ -41,7 +41,8 @@ namespace ProductCategoryWebAPI.Controllers
                 Name = request.Name,
                 Description = request.Description,
                 Price = request.Price,
-                Stock = request.Stock
+                Stock = request.Stock,
+                CategoryId = request.CategoryId
             };
 
             _context.Products.Add(product);

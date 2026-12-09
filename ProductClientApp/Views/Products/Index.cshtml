@@ -1,6 +1,8 @@
 ﻿@model IEnumerable<ProductClientApp.Models.Product>
 @{
     ViewData["Title"] = "Товары";
+    var categories = ViewBag.ProductCategories as List<ProductClientApp.Models.Category>
+        ?? new List<ProductClientApp.Models.Category>();
 }
 
 <h1>Товары</h1>
@@ -11,7 +13,7 @@
 <form asp-action="Index" method="post" class="row g-2 mb-3">
     <div class="col-auto">
         <input type="text" name="search" value="@ViewBag.Search"
-               class="form-control" placeholder="Поиск по названию" />
+               class="form-control" placeholder="Поиск по названию товара" />
     </div>
     <div class="col-auto">
         <select name="categoryId" class="form-select"
@@ -44,7 +46,7 @@
                     <strong>@item.Name</strong><br />
                     <small class="text-muted">@item.Description</small>
                 </td>
-                @* <td>@item.Category?.Name</td> *@
+                <td>@(categories.FirstOrDefault(category => category.Id == item.CategoryId)?.Name ?? "—")</td>
                 <td>@item.Price.ToString("N2")</td>
                 <td>@item.Stock</td>
                 <td>

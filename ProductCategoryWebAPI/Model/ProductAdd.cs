@@ -10,6 +10,6 @@
 
         public int Stock { get; set; }
 
-        public int CategoryId { get; set; }
+        public int? CategoryId { get; set; }
     }
 }

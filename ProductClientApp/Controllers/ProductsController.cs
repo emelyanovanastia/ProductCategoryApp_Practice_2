@@ -10,13 +10,10 @@ namespace ProductClientApp.Controllers;
 public class ProductsController : Controller
 {
 
-    private readonly ILogger<ProductsController> _logger;
-
     private readonly ProductClientService _productClientService;
 
     public ProductsController(ILogger<ProductsController> logger, ProductClientService productClientService)
     {
-        _logger = logger;
         _productClientService = productClientService;
     }
         
@@ -27,6 +24,10 @@ public class ProductsController : Controller
     {
 
         var productData = await _productClientService.GetProductAll();
+        
+        var categories = await _productClientService.GetCategoriesAll();
+        ViewBag.ProductCategories = categories;
+        ViewBag.Categories = new SelectList(categories, "Id", "Name");
 
         return View(productData);
     }
@@ -37,6 +38,10 @@ public class ProductsController : Controller
     {
 
         var responseData = await _productClientService.SearchProducts(search);
+
+        var categories = await _productClientService.GetCategoriesAll();
+        ViewBag.ProductCategories = categories;
+        ViewBag.Categories = new SelectList(categories, "Id", "Name");
 
         return View(responseData);
     }
@@ -55,7 +60,7 @@ public class ProductsController : Controller
     {
         var categories = await _productClientService.GetCategoriesAll();
         ViewBag.Categories = new SelectList(categories, "Id", "Name");
-        return View(categories);
+        return View(new Product());
     }
 
     [HttpGet]
@@ -63,6 +68,14 @@ public class ProductsController : Controller
     {
 
         var responseData = await _productClientService.GetProductById(id);
+        
+        if (responseData == null)
+        {
+            return NotFound();
+        }
+
+        var categories = await _productClientService.GetCategoriesAll();
+        ViewBag.Categories = new SelectList(categories, "Id", "Name");
 
         return View(responseData);
     }
@@ -77,11 +90,31 @@ public class ProductsController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Delete(int? id)
+    public async Task<IActionResult> Delete(int id)
     {
+        var product = await _productClientService.GetProductById(id);
 
+        var categories = await _productClientService.GetCategoriesAll();
+        ViewBag.CategoryName = categories.FirstOrDefault(c => c.Id == product.CategoryId)?.Name;
+
+        return View(product);
+    }
+
+    [HttpPost]
+    [ActionName("Delete")]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
         await _productClientService.Delete(id);
-
+        
         return RedirectToAction(nameof(Index));
+    }
+
+    public IActionResult Error()
+    {
+        return View("Error", new ErrorViewModel
+        {
+            RequestId = System.Diagnostics.Activity.Current?.Id
+                ?? HttpContext.TraceIdentifier
+        });
     }
 }
