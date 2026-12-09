@@ -85,7 +85,7 @@ namespace ProductCategoryWebAPI.Controllers
         }
 
         [HttpPost]
-        public List<Product> Post(string? Name, string? Description)
+        public List<Product> Post(string? Name, string? Description, int? categoryId)
         {
             var query = _context.Products.AsQueryable();
 
@@ -97,6 +97,11 @@ namespace ProductCategoryWebAPI.Controllers
             if (!string.IsNullOrEmpty(Description))
             {
                 query = query.Where(x => x.Description == Description);
+            }
+
+            if (categoryId.HasValue)
+            {
+                query = query.Where(product => product.CategoryId == categoryId.Value);
             }
 
             var products = query.ToList();

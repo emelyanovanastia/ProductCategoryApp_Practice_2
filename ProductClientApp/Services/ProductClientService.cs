@@ -67,14 +67,17 @@ namespace ProductClientApp.Services
             return ;
         }
 
-        public async Task<List<Product>> SearchProducts(string? search)  //не забыть добавить категорию в фильтр
+        public async Task<List<Product>> SearchProducts(string? search, int? categoryId)  //не забыть добавить категорию в фильтр
         {
-            var response = await _httpClient.PostAsync($"/Products?Name={search}", null);
-            var responseText = await response.Content.ReadAsStringAsync();
 
+            var name = Uri.EscapeDataString(search ?? "");
+            var response = await _httpClient.PostAsync($"/Products?Name={name}&categoryId={categoryId}", null);
+
+            var responseText = await response.Content.ReadAsStringAsync();
             var responseData = JsonSerializer.Deserialize<List<Product>>(responseText, _jsonOptions);
 
             return responseData;
+
         }
 
 
@@ -92,8 +95,8 @@ namespace ProductClientApp.Services
         public async Task<List<Category>> SearchCategories(string? search)
         {
             var response = await _httpClient.PostAsync($"/Categories?name={search}", null);
-
             var responseText = await response.Content.ReadAsStringAsync();
+            
             var responseData = JsonSerializer.Deserialize<List<Category>>(responseText, _jsonOptions);
             
             return responseData;
@@ -106,6 +109,7 @@ namespace ProductClientApp.Services
             var responseText = await response.Content.ReadAsStringAsync();
 
             var responseData = JsonSerializer.Deserialize<Category>(responseText, _jsonOptions);
+            
             return responseData;
         }
 
@@ -113,6 +117,7 @@ namespace ProductClientApp.Services
         public async Task CreateCategory(Category category)
         {
             var response = await _httpClient.PutAsJsonAsync("/Categories", category);
+            
             return;
         }
 
@@ -120,12 +125,14 @@ namespace ProductClientApp.Services
         public async Task EditCategory(Category category)
         {
             var response = await _httpClient.PatchAsJsonAsync("/Categories", category);
+            
             return;
         }
 
         public async Task DeleteCategory(int? id)
         {
             var response = await _httpClient.DeleteAsync($"/Categories?categoryId={id}");
+            
             return;
         }
 

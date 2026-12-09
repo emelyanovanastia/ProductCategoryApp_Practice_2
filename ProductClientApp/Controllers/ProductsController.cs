@@ -2,8 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using ProductClientApp.Models;
 using ProductClientApp.Services;
-using System.Diagnostics;
-using System.Text.Json;
 
 namespace ProductClientApp.Controllers;
 
@@ -12,7 +10,7 @@ public class ProductsController : Controller
 
     private readonly ProductClientService _productClientService;
 
-    public ProductsController(ILogger<ProductsController> logger, ProductClientService productClientService)
+    public ProductsController(ProductClientService productClientService)
     {
         _productClientService = productClientService;
     }
@@ -34,14 +32,14 @@ public class ProductsController : Controller
 
     // фильтрация
     [HttpPost]
-    public async Task<IActionResult> Index(string? search)  //не забыть добавить категорию в фильтр
+    public async Task<IActionResult> Index(string? search, int? categoryId)
     {
 
-        var responseData = await _productClientService.SearchProducts(search);
+        var responseData = await _productClientService.SearchProducts(search, categoryId);
 
         var categories = await _productClientService.GetCategoriesAll();
         ViewBag.ProductCategories = categories;
-        ViewBag.Categories = new SelectList(categories, "Id", "Name");
+        ViewBag.Categories = new SelectList(categories, "Id", "Name", categoryId);
 
         return View(responseData);
     }

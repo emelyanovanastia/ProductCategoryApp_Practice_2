@@ -13,7 +13,7 @@ namespace ProductCategoryWebAPI.Controllers
 
         private readonly AppDbContext _context;
 
-        public CategoriesController(ILogger<ProductsController> logger, AppDbContext context)
+        public CategoriesController(AppDbContext context)
         {
             _context = context;
         }

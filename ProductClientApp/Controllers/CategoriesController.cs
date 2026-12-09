@@ -30,7 +30,7 @@ public class CategoriesController : Controller
 
     // фильтрация
     [HttpPost]
-    public async Task<IActionResult> Index(string? search)  //не забыть добавить категорию в фильтр
+    public async Task<IActionResult> Index(string? search)
     {
 
         var responseData = await _service.SearchCategories(search);
