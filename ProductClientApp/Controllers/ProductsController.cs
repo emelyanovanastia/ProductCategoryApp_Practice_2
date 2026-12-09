@@ -14,8 +14,6 @@ public class ProductsController : Controller
     {
         _productClientService = productClientService;
     }
-        
-
 
     [HttpGet]
     public async Task<IActionResult> Index()
