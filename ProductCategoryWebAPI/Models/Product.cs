@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ProductCategoryWebAPI.Models;
 
@@ -14,7 +15,8 @@ public class Product
 
     public int Stock { get; set; }
 
-    //public int CategoryId { get; set; }   //Внешний ключ для связи товаров и категорий
+    [ForeignKey(nameof(Category))]
+    public int? CategoryId { get; set; }
 
-    //public Category? Category { get; set; }
+    public Category? Category { get; set; }
 }

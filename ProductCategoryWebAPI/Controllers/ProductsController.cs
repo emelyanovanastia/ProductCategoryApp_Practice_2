@@ -26,6 +26,13 @@ namespace ProductCategoryWebAPI.Controllers
             return _context.Products.ToList();
         }
 
+        [HttpGet("{id}")]
+        public Product? Get(int id)
+        {
+            return _context.Products
+                .FirstOrDefault(x => x.Id == id);
+        }
+
         [HttpPut]
         public Product Put(ProductAdd request)
         {

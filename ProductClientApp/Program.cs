@@ -1,7 +1,14 @@
+using ProductClientApp.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+
+builder.Services.AddHttpClient<ProductClientService>(x => 
+    { x.BaseAddress = new Uri("http://localhost:5255"); });
+
 
 var app = builder.Build();
 

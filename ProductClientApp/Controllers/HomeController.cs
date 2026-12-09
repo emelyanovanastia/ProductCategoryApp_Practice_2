@@ -14,48 +14,6 @@ namespace ProductClientApp.Controllers
             _logger = logger;
         }
 
-        [HttpPost]
-        public IActionResult Index(string Name, string Description)
-        {
-            return View();
-        }
-
-        [HttpGet]
-        public IActionResult Create()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        public IActionResult Create(Product product)
-        {
-            return View();
-        }
-
-        [HttpGet]
-        public IActionResult Edit(int? id)
-        {
-            return View();
-        }
-
-        [HttpPost]
-        public IActionResult Edit(int id, Product product)
-        {
-            return View();
-        }
-
-        [HttpGet]
-        public IActionResult Delete(int? id)
-        {
-            return View();
-        }
-
-        [HttpPost]
-        public IActionResult DeleteConfirmed(int id)
-        {
-            return RedirectToAction(nameof(Index));
-        }
-
         public IActionResult Index()
         {
             var products = new List<Product>();
